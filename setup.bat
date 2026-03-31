@@ -1,0 +1,59 @@
+@echo off
+REM Financial Reconciliation System - Setup Script for Windows
+
+echo.
+echo ========================================
+echo Financial Reconciliation System Setup
+echo ========================================
+echo.
+
+REM Check if Python is installed
+python --version >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Python is not installed or not in PATH
+    echo Please install Python 3.8+ from https://www.python.org/
+    pause
+    exit /b 1
+)
+
+echo [1/5] Checking Python installation...
+python --version
+
+echo.
+echo [2/5] Creating virtual environment...
+python -m venv .venv
+
+echo.
+echo [3/5] Activating virtual environment...
+call .venv\Scripts\activate.bat
+
+echo.
+echo [4/5] Installing dependencies...
+pip install -r requirements.txt
+
+echo.
+echo [5/5] Setup complete!
+echo.
+echo ========================================
+echo Choose how to start the application:
+echo ========================================
+echo.
+echo Option 1: Streamlit Web App (Recommended)
+echo   streamlit run streamlit_app.py
+echo.
+echo Option 2: FastAPI Server
+echo   uvicorn api:app --reload
+echo.
+echo Option 3: Both (in separate terminals)
+echo   Terminal 1: streamlit run streamlit_app.py
+echo   Terminal 2: uvicorn api:app --reload
+echo.
+echo Option 4: Docker (both services)
+echo   docker-compose up --build
+echo.
+echo For detailed instructions, see:
+echo   - QUICK_START.md (5-minute setup)
+echo   - WEB_APP_GUIDE.md (Complete guide)
+echo   - DEPLOYMENT_GUIDE.md (Production)
+echo.
+pause
